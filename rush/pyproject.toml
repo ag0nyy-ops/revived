@@ -7,7 +7,7 @@ name = "rush-revived"
 version = "0.1.0"
 description = "Run named bash snippets from a rushfile.yml"
 requires-python = ">=3.9"
-license = { text = "MIT" }
+license = { file = "LICENSE" }
 dependencies = []
 
 [project.scripts]

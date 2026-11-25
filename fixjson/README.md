@@ -1,5 +1,7 @@
 # fixjson
 
+> **License:** source-available, view and learn only. Not open source. See [LICENSE](LICENSE) before cloning, forking or using this code.
+
 A rebuild of [SunGard-Labs/fix2json](https://github.com/SunGard-Labs/fix2json) (JavaScript, MIT license, archived in 2023). Credit for the idea and the original tool goes to SunGard Labs. This version is written from scratch and shares no code with it. The bundled `dict/FIX44.xml` is a small dictionary written for this tool.
 
 ## Why the original died
@@ -33,4 +35,4 @@ Repeating groups appear under their `No...` field name as arrays. Custom diction
 
 ## License
 
-MIT. Original copyright SunGard Labs.
+Source-available, view and learn only. See [LICENSE](LICENSE). The original, [SunGard-Labs/fix2json](https://github.com/SunGard-Labs/fix2json), keeps its own license and credits.
