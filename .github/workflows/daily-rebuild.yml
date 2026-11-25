@@ -66,6 +66,13 @@ jobs:
                known issues fixed, cleaner CLI, real tests. Run the tests and make them pass.
             5. Folder README: original name, link, license and attribution, why it died, what's
                improved, usage. Add a row to the root README table.
+               Licensing: the original's license is only credited, never reused. The rebuild itself is
+               source-available, view and learn only. Copy .github/spinout/LICENSE into the folder as
+               LICENSE, put the line from .github/spinout/readme-notice.md right under the README title,
+               and point any manifest license field at that file (Cargo `license-file = "LICENSE"`,
+               pyproject `license = { file = "LICENSE" }`, package.json `"SEE LICENSE IN LICENSE"`).
+               Never write an MIT (or other open-source) LICENSE file, SPDX header or "## License: MIT"
+               section for the rebuild.
             6. Make 8 to 15 small, real, descriptive commits (scaffold, modules, fixes, tests, docs),
                referencing issues with "fixes #N" where it fits. No empty, whitespace-only or padding
                commits. Use the git identity already configured; do not add Co-authored-by trailers
