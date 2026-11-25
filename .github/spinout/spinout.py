@@ -360,7 +360,7 @@ def relicense(p: Project, repo: Path) -> None:
                 root_pkg["license"] = "SEE LICENSE IN LICENSE"
                 lock.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
                 touched.append("package-lock.json")
-    commit(repo, "license: source-available, view and learn only", [*touched, *removed])
+    commit(repo, "license: source-available, view and learn only", touched)  # git rm already staged the removals
     check_license(p, repo)
 
 
