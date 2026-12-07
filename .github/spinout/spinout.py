@@ -407,14 +407,24 @@ def release_notes(p: Project, owner: str, tests: int) -> str:
     )
 
 
-def publish(p: Project, repo: Path, owner: str, tests: int) -> str:
+def is_empty(owner: str, name: str) -> bool:
+    """True for a repo with no branches yet, e.g. one an earlier run created but couldn't push to."""
+    code, branches = gh_api("GET", f"/repos/{owner}/{name}/branches", check=False)
+    return code == 0 and branches == []
+
+
+def publish(p: Project, repo: Path, owner: str, tests: int, resume: bool = False) -> str:
     name = p.tool
-    _, created = gh_api("POST", "/user/repos", {
-        "name": name, "description": describe(p, repo), "private": False,
-        "has_wiki": False, "has_projects": False, "auto_init": False,
-    })
-    url = created["html_url"]
-    log(f"created {url}")
+    if resume:
+        url = f"https://github.com/{owner}/{name}"
+        log(f"resuming into the empty {url}")
+    else:
+        _, created = gh_api("POST", "/user/repos", {
+            "name": name, "description": describe(p, repo), "private": False,
+            "has_wiki": False, "has_projects": False, "auto_init": False,
+        })
+        url = created["html_url"]
+        log(f"created {url}")
     gh_api("PUT", f"/repos/{owner}/{name}/topics", {"names": topics(p)}, check=False)
     gh_api("PUT", f"/repos/{owner}/{name}/actions/permissions/workflow",
            {"default_workflow_permissions": "write", "can_approve_pull_request_reviews": False}, check=False)
@@ -470,14 +480,20 @@ def main() -> int:
     log(f"candidates (oldest first): {', '.join(folders) or 'none'}")
     for tool in folders:
         log(f"\n=== {tool} ===")
+        resume = False
         try:
             if norm(tool) in names:
-                raise GateFail("already has its own repo")
+                same = next(r["name"] for r in repos if norm(r["name"]) == norm(tool))
+                if not is_empty(owner, same):
+                    raise GateFail("already has its own repo")
+                resume = True
+                log(f"{owner}/{same} exists but is empty; will push into it")
             p = detect(tool, root / tool, owner)
             if p.kind == "python" and norm(p.extra.get("pkg_name", "")) in names:
                 raise GateFail(f"a repo named like its package ({p.extra['pkg_name']}) exists")
             if p.original:
-                dup = next((n for n, d in blurbs if p.original.lower() in d), None)
+                dup = next((n for n, d in blurbs
+                            if p.original.lower() in d and not (resume and norm(n) == norm(tool))), None)
                 if dup:
                     raise GateFail(f"{dup} already rebuilds {p.original}")
             check_readme(p, root / tool)
@@ -504,7 +520,7 @@ def main() -> int:
             summary(f"| {tool} | passes the gate ({tests} tests), would become {owner}/{tool} |")
             continue
 
-        url = publish(p, repo, owner, tests)
+        url = publish(p, repo, owner, tests, resume)
         summary(f"| {tool} | spun out to {url} with a {VERSION} pre-release |")
         log(f"done: {url}")
         return 0
