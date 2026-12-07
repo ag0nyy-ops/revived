@@ -1,5 +1,7 @@
 # chglog
 
+> **License:** source-available, view and learn only. Not open source. See [LICENSE](LICENSE) before cloning, forking or using this code.
+
 Generate a CHANGELOG from [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) and git tags. One static Go binary, no dependencies, no config files.
 
 ```sh
@@ -106,4 +108,4 @@ go test ./...
 
 ## License
 
-MIT. See the [original project](https://github.com/git-chglog/git-chglog) for its own license and credits.
+Source-available, view and learn only. See [LICENSE](LICENSE). The original, [git-chglog/git-chglog](https://github.com/git-chglog/git-chglog), keeps its own license and credits.

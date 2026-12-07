@@ -1,5 +1,7 @@
 # revived
 
+> **License:** source-available, view and learn only. Not open source. See [LICENSE](LICENSE) before cloning, forking or using this code.
+
 Rebuilt and improved versions of abandoned open-source tools.
 
 Each folder is a from-scratch rewrite of a tool that was archived, deprecated or left unmaintained. Only permissively licensed originals (MIT, Apache-2.0, BSD, ISC, Unlicense) are picked, every rebuild credits the original, and no original code is copied. The goal for each one: modern runtime, known issues fixed, simpler to use, and tests that actually run.
