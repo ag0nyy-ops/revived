@@ -7,7 +7,7 @@ name = "csscss-revived"
 version = "0.1.0"
 description = "Find CSS rulesets that repeat the same declarations"
 requires-python = ">=3.9"
-license = { text = "MIT" }
+license = { file = "LICENSE" }
 dependencies = []
 
 [project.scripts]
