@@ -1,9 +1,11 @@
 # anon
 
+> **License:** source-available, view and learn only. Not open source. See [LICENSE](LICENSE) before cloning, forking or using this code.
+
 A rebuild of [intenthq/anon](https://github.com/intenthq/anon), a UNIX command that anonymises columns of delimited files.
 
 - Original: Go, MIT license, by Intent HQ. Archived, last push April 2019.
-- This rebuild: written from scratch, also MIT-compatible, no original code copied.
+- This rebuild: written from scratch, no original code copied. Source-available, view and learn only (see [LICENSE](LICENSE)).
 
 ## Why it died
 
