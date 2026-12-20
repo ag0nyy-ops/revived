@@ -307,7 +307,16 @@ def extract(root: Path, tool: str, owner: str, dest: Path) -> None:
     git(["config", "user.email", os.environ.get("GIT_AUTHOR_EMAIL", "253701092+ag0nyy-ops@users.noreply.github.com")], cwd=dest)
 
 
+OTHER_LICENSE_FILES = re.compile(r"^(licen[cs]e|copying|unlicense)([._-].*)?$", re.I)
+MIT_MARKERS = re.compile(r"SPDX-License-Identifier:\s*MIT\b|License :: OSI Approved :: MIT|^MIT License$", re.M)
+
+
 def relicense(p: Project, repo: Path) -> None:
+    # one license file only: drop LICENSE.md, LICENSE-MIT, COPYING and the like
+    removed = [f.name for f in repo.iterdir()
+               if f.is_file() and f.name != "LICENSE" and OTHER_LICENSE_FILES.match(f.name)]
+    for name in removed:
+        git(["rm", "-q", "--", name], cwd=repo)
     shutil.copyfile(LICENSE_FILE, repo / "LICENSE")
     notice = NOTICE_FILE.read_text(encoding="utf-8").strip()
     readme_path = repo / "README.md"
@@ -333,7 +342,9 @@ def relicense(p: Project, repo: Path) -> None:
         touched.append("Cargo.toml")
     elif p.kind == "python":
         f = repo / "pyproject.toml"
-        f.write_text(re.sub(r'^license\s*=.*$', 'license = { file = "LICENSE" }', f.read_text(encoding="utf-8"), flags=re.M), encoding="utf-8")
+        text = re.sub(r'^license\s*=.*$', 'license = { file = "LICENSE" }', f.read_text(encoding="utf-8"), flags=re.M)
+        text = re.sub(r'^\s*"License :: OSI Approved :: MIT License",?\n', "", text, flags=re.M)
+        f.write_text(text, encoding="utf-8")
         touched.append("pyproject.toml")
     elif p.kind == "node":
         f = repo / "package.json"
@@ -341,7 +352,36 @@ def relicense(p: Project, repo: Path) -> None:
         pkg["license"] = "SEE LICENSE IN LICENSE"
         f.write_text(json.dumps(pkg, indent=2) + "\n", encoding="utf-8")
         touched.append("package.json")
-    commit(repo, "license: source-available, view and learn only", touched)
+        lock = repo / "package-lock.json"
+        if lock.exists():
+            data = json.loads(lock.read_text(encoding="utf-8"))
+            root_pkg = data.get("packages", {}).get("")
+            if isinstance(root_pkg, dict) and "license" in root_pkg:
+                root_pkg["license"] = "SEE LICENSE IN LICENSE"
+                lock.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+                touched.append("package-lock.json")
+    commit(repo, "license: source-available, view and learn only", touched)  # git rm already staged the removals
+    check_license(p, repo)
+
+
+def check_license(p: Project, repo: Path) -> None:
+    """After relicensing, nothing the new repo ships may still say it is MIT."""
+    files = ["README.md", "Cargo.toml", "pyproject.toml", "package.json", "setup.cfg", "setup.py"]
+    for name in files:
+        f = repo / name
+        if not f.exists():
+            continue
+        text = f.read_text(encoding="utf-8", errors="ignore")
+        if name != "README.md" and (MIT_MARKERS.search(text) or re.search(r'license["\']?\s*[=:]\s*\{?[^\n]*["\'][^"\'\n]*\bMIT\b', text)):
+            raise GateFail(f"{name} still declares the MIT license")
+    if "view and learn only" not in (repo / "README.md").read_text(encoding="utf-8"):
+        raise GateFail("README is missing the license notice")
+    for f in repo.rglob("*"):
+        if ".git" in f.parts or not f.is_file() or f.stat().st_size > 512_000:
+            continue
+        if f.name != "LICENSE" and re.search(r"SPDX-License-Identifier:\s*MIT\b",
+                                             f.read_text(encoding="utf-8", errors="ignore")):
+            raise GateFail(f"{f.relative_to(repo)} has an MIT SPDX header")
 
 
 def fix_go_module(p: Project, repo: Path, owner: str) -> None:
@@ -407,14 +447,24 @@ def release_notes(p: Project, owner: str, tests: int) -> str:
     )
 
 
-def publish(p: Project, repo: Path, owner: str, tests: int) -> str:
+def is_empty(owner: str, name: str) -> bool:
+    """True for a repo with no branches yet, e.g. one an earlier run created but couldn't push to."""
+    code, branches = gh_api("GET", f"/repos/{owner}/{name}/branches", check=False)
+    return code == 0 and branches == []
+
+
+def publish(p: Project, repo: Path, owner: str, tests: int, resume: bool = False) -> str:
     name = p.tool
-    _, created = gh_api("POST", "/user/repos", {
-        "name": name, "description": describe(p, repo), "private": False,
-        "has_wiki": False, "has_projects": False, "auto_init": False,
-    })
-    url = created["html_url"]
-    log(f"created {url}")
+    if resume:
+        url = f"https://github.com/{owner}/{name}"
+        log(f"resuming into the empty {url}")
+    else:
+        _, created = gh_api("POST", "/user/repos", {
+            "name": name, "description": describe(p, repo), "private": False,
+            "has_wiki": False, "has_projects": False, "auto_init": False,
+        })
+        url = created["html_url"]
+        log(f"created {url}")
     gh_api("PUT", f"/repos/{owner}/{name}/topics", {"names": topics(p)}, check=False)
     gh_api("PUT", f"/repos/{owner}/{name}/actions/permissions/workflow",
            {"default_workflow_permissions": "write", "can_approve_pull_request_reviews": False}, check=False)
@@ -470,14 +520,20 @@ def main() -> int:
     log(f"candidates (oldest first): {', '.join(folders) or 'none'}")
     for tool in folders:
         log(f"\n=== {tool} ===")
+        resume = False
         try:
             if norm(tool) in names:
-                raise GateFail("already has its own repo")
+                same = next(r["name"] for r in repos if norm(r["name"]) == norm(tool))
+                if not is_empty(owner, same):
+                    raise GateFail("already has its own repo")
+                resume = True
+                log(f"{owner}/{same} exists but is empty; will push into it")
             p = detect(tool, root / tool, owner)
             if p.kind == "python" and norm(p.extra.get("pkg_name", "")) in names:
                 raise GateFail(f"a repo named like its package ({p.extra['pkg_name']}) exists")
             if p.original:
-                dup = next((n for n, d in blurbs if p.original.lower() in d), None)
+                dup = next((n for n, d in blurbs
+                            if p.original.lower() in d and not (resume and norm(n) == norm(tool))), None)
                 if dup:
                     raise GateFail(f"{dup} already rebuilds {p.original}")
             check_readme(p, root / tool)
@@ -504,7 +560,7 @@ def main() -> int:
             summary(f"| {tool} | passes the gate ({tests} tests), would become {owner}/{tool} |")
             continue
 
-        url = publish(p, repo, owner, tests)
+        url = publish(p, repo, owner, tests, resume)
         summary(f"| {tool} | spun out to {url} with a {VERSION} pre-release |")
         log(f"done: {url}")
         return 0

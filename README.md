@@ -1,5 +1,7 @@
 # revived
 
+> **License:** source-available, view and learn only. Not open source. See [LICENSE](LICENSE) before cloning, forking or using this code.
+
 Rebuilt and improved versions of abandoned open-source tools.
 
 Each folder is a from-scratch rewrite of a tool that was archived, deprecated or left unmaintained. Only permissively licensed originals (MIT, Apache-2.0, BSD, ISC, Unlicense) are picked, every rebuild credits the original, and no original code is copied. The goal for each one: modern runtime, known issues fixed, simpler to use, and tests that actually run.
@@ -15,6 +17,8 @@ Each folder is a from-scratch rewrite of a tool that was archived, deprecated or
 | [anon](anon/) | [intenthq/anon](https://github.com/intenthq/anon) (Go, MIT, archived 2019) | zero dependencies, header and named columns, pass-through columns, stable salted HMAC hashing, `mask`/`redact`/`ip`/`date` actions, line and column errors, deterministic sampling |
 | [calc](calc/) | [alfredxing/calc](https://github.com/alfredxing/calc) (Go, MIT, archived 2023) | zero dependencies, real grammar (`-2^2`, right-assoc `^`), implicit multiplication, variables and `ans`/`@` history, more functions and `!`, column-numbered errors, works with pipes |
 | [gohttpbench](gohttpbench/) | [parkghost/gohttpbench](https://github.com/parkghost/gohttpbench) (Go, MIT, archived 2023) | stdlib only, sub-millisecond latencies, partial report on Ctrl-C, `-d` duration mode, `--json`, categorised failures, real exit codes |
+| [csscss](csscss/) | [zmoazeni/csscss](https://github.com/zmoazeni/csscss) (Ruby, MIT, archived 2018) | zero dependencies python rewrite, comment/`@charset`-safe parser, media-query scoping, same-selector matches, file and line locations, shorthand expansion, `--json`, `--fail-on-duplicates` |
+| [joblint](joblint/) | [rowanmanning/joblint](https://github.com/rowanmanning/joblint) (JavaScript, MIT, archived 2023) | zero dependencies, whole-word and phrase matching, line and column for every finding, multiple files and stdin, JSON config with custom rules, `--fail-on` levels, JSON output |
 | [backoff](backoff/) | [litl/backoff](https://github.com/litl/backoff) (Python, MIT, archived 2025) | typed and zero dependencies, hard `max_time` deadline, monotonic clock, injectable sleep and global disable, works on static/class methods, async handlers, rich `Details` in hooks |
 
 ## Layout

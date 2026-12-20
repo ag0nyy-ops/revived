@@ -1,5 +1,7 @@
 # calc
 
+> **License:** source-available, view and learn only. Not open source. See [LICENSE](LICENSE) before cloning, forking or using this code.
+
 A small command-line calculator, rebuilt in Go with no dependencies.
 
 - **Original:** [alfredxing/calc](https://github.com/alfredxing/calc) by Alfred Xing, MIT license

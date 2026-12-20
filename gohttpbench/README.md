@@ -1,9 +1,11 @@
 # gohttpbench
 
+> **License:** source-available, view and learn only. Not open source. See [LICENSE](LICENSE) before cloning, forking or using this code.
+
 A rebuild of [parkghost/gohttpbench](https://github.com/parkghost/gohttpbench), an ApacheBench-style HTTP load tester written in Go.
 
 - **Original:** parkghost/gohttpbench by Brandon Chen, MIT licensed
-- **This rebuild:** written from scratch in Go, standard library only, MIT licensed. No original source was copied; the original is credited for the idea and the `ab`-like option set.
+- **This rebuild:** written from scratch in Go, standard library only. Source-available, view and learn only (see [LICENSE](LICENSE)). No original source was copied; the original is credited for the idea and the `ab`-like option set.
 
 ## Why the original died
 
