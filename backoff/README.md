@@ -1,5 +1,7 @@
 # backoff
 
+> **License:** source-available, view and learn only. Not open source. See [LICENSE](LICENSE) before cloning, forking or using this code.
+
 A typed, dependency-free rebuild of [litl/backoff](https://github.com/litl/backoff), the Python retry-with-backoff decorator library.
 
 - **Original:** litl/backoff, MIT license, © its authors. This is a from-scratch rewrite; no original source was copied.
