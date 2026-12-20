@@ -1,9 +1,11 @@
 # joblint
 
+> **License:** source-available, view and learn only. Not open source. See [LICENSE](LICENSE) before cloning, forking or using this code.
+
 A rebuild of [rowanmanning/joblint](https://github.com/rowanmanning/joblint), a linter for tech job posts.
 
 - Original: rowanmanning/joblint (JavaScript, MIT, archived March 2023)
-- This rebuild: written from scratch, MIT. Credit for the idea goes to Rowan Manning. No original source or rule lists were copied.
+- This rebuild: written from scratch, view-only license (see [LICENSE](LICENSE)). Credit for the idea goes to Rowan Manning. No original source or rule lists were copied.
 
 ## Why the original died
 
