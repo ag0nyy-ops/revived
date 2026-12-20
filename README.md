@@ -18,6 +18,7 @@ Each folder is a from-scratch rewrite of a tool that was archived, deprecated or
 | [calc](calc/) | [alfredxing/calc](https://github.com/alfredxing/calc) (Go, MIT, archived 2023) | zero dependencies, real grammar (`-2^2`, right-assoc `^`), implicit multiplication, variables and `ans`/`@` history, more functions and `!`, column-numbered errors, works with pipes |
 | [gohttpbench](gohttpbench/) | [parkghost/gohttpbench](https://github.com/parkghost/gohttpbench) (Go, MIT, archived 2023) | stdlib only, sub-millisecond latencies, partial report on Ctrl-C, `-d` duration mode, `--json`, categorised failures, real exit codes |
 | [csscss](csscss/) | [zmoazeni/csscss](https://github.com/zmoazeni/csscss) (Ruby, MIT, archived 2018) | zero dependencies python rewrite, comment/`@charset`-safe parser, media-query scoping, same-selector matches, file and line locations, shorthand expansion, `--json`, `--fail-on-duplicates` |
+| [joblint](joblint/) | [rowanmanning/joblint](https://github.com/rowanmanning/joblint) (JavaScript, MIT, archived 2023) | zero dependencies, whole-word and phrase matching, line and column for every finding, multiple files and stdin, JSON config with custom rules, `--fail-on` levels, JSON output |
 
 ## Layout
 
