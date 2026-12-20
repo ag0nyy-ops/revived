@@ -20,7 +20,7 @@ Each folder is a from-scratch rewrite of a tool that was archived, deprecated or
 | [csscss](csscss/) | [zmoazeni/csscss](https://github.com/zmoazeni/csscss) (Ruby, MIT, archived 2018) | zero dependencies python rewrite, comment/`@charset`-safe parser, media-query scoping, same-selector matches, file and line locations, shorthand expansion, `--json`, `--fail-on-duplicates` |
 | [joblint](joblint/) | [rowanmanning/joblint](https://github.com/rowanmanning/joblint) (JavaScript, MIT, archived 2023) | zero dependencies, whole-word and phrase matching, line and column for every finding, multiple files and stdin, JSON config with custom rules, `--fail-on` levels, JSON output |
 | [backoff](backoff/) | [litl/backoff](https://github.com/litl/backoff) (Python, MIT, archived 2025) | typed and zero dependencies, hard `max_time` deadline, monotonic clock, injectable sleep and global disable, works on static/class methods, async handlers, rich `Details` in hooks |
-| [eml2html](eml2html/) | [dunnkers/eml-to-html](https://github.com/dunnkers/eml-to-html) (python, MIT, archived) | charset-aware decoding, plain-text emails, inline `cid:` images embedded, header table, `--out-dir`/`--force`/`--stdout`, recursive directories, input validation, zero deps |
+| [eml2html](eml2html/) | [dunnkers/eml-to-html](https://github.com/dunnkers/eml-to-html) (Python, MIT, archived 2024) | charset-aware decoding, plain-text emails, inline `cid:` images embedded, header table, `--out-dir`/`--force`/`--stdout`, recursive directories, input validation, zero deps |
 
 ## Layout
 

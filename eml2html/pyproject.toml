@@ -7,7 +7,7 @@ name = "eml2html"
 version = "0.1.0"
 description = "Convert .eml email files to standalone HTML"
 requires-python = ">=3.9"
-license = { text = "MIT" }
+license = { file = "LICENSE" }
 dependencies = []
 
 [project.scripts]

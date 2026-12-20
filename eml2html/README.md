@@ -1,6 +1,8 @@
 # eml2html
 
-Rebuild of [dunnkers/eml-to-html](https://github.com/dunnkers/eml-to-html) by Jeroen Overschie (MIT, archived May 2024). This is a from-scratch rewrite; no original code was copied. The original MIT license and credit stand.
+> **License:** source-available, view and learn only. Not open source. See [LICENSE](LICENSE) before cloning, forking or using this code.
+
+Rebuild of [dunnkers/eml-to-html](https://github.com/dunnkers/eml-to-html) by Jeroen Overschie (MIT, archived May 2024). This is a from-scratch rewrite; no original code was copied. Credit for the original stands under its MIT license; this rebuild uses the view-only license in [LICENSE](LICENSE).
 
 ## Why the original died
 
